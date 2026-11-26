@@ -1,8 +1,30 @@
-# Project Name: Number Guessing Game
+# Number Guessing Game
 
-## First Milestone:
-1. Take the guessing range from the user i.e from 0 to 100
-2. Assign random number to computer using `random` module of Python
-3. Check that the user have entered the values in range of numbers 
-4. If the user's value is less then the computer's value then print "Too low" else print "Too high"
-5. repeat the step 4 until the user's value is equal to the computer's value
+A command-line number guessing game built in Python.
+
+---
+
+## 🎯 Milestones
+
+### Milestone 1: Core Game Loop
+1. Take a guessing range from the user (e.g., `1` to `100`).
+2. Generate a secret random number using Python's `random` module.
+3. Validate that the user's input falls within the valid range.
+4. Compare user guess with the secret number:
+   - Print **"Too low"** if the guess is less than the target number.
+   - Print **"Too high"** if the guess is greater than the target number.
+5. Repeat until the user correctly guesses the secret number.
+
+### Milestone 2: Attempt Limits & Scoring
+1. Track the number of guess attempts made by the user.
+2. Limit the player to **5 attempts**:
+   - If the user fails to guess within 5 attempts, display **"You lose!"** and reveal the secret number.
+3. If the user guesses correctly, display the total number of attempts taken to win.
+
+---
+
+## 🚀 How to Run
+
+```bash
+python3 main.py
+```

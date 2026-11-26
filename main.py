@@ -1,37 +1,54 @@
 """Number Guessing Game
 
-A simple CLI game where the player tries to guess a randomly generated
-number between 1 and 100 with hints provided after each guess.
+A CLI-based game where the player attempts to guess a randomly chosen
+number between 1 and 10 within a maximum of 5 attempts.
 """
 
 import random
 
+# Game constants
+MIN_RANGE = 1
+MAX_RANGE = 10
+MAX_ATTEMPTS = 5
+
 print("Welcome to the Number Guessing Game!\n")
+
+# Track the total number of attempts used by the player
+userAttempt = 0
 
 # Main game loop
 while True:
-    # Generate a secret random target number between 1 and 100
-    computer = random.randint(1, 100)
+    # Generate the secret target number (1 to 10)
+    computer = random.randint(MIN_RANGE, MAX_RANGE)
 
-    # Prompt the player for their guess
-    userInput = int(input("Enter the number of your choice between 1 to 100: "))
+    # Prompt user for their guess
+    userInput = int(input(f"Enter the number of your choice between {MIN_RANGE} to {MAX_RANGE}: "))
 
-    # Validate that the guessed number is within the valid range
-    if userInput < 1 or userInput > 100:
-        print("Please enter the number between 1 to 100")
+    # Validate that the guess falls within the allowed range
+    if userInput < MIN_RANGE or userInput > MAX_RANGE:
+        print(f"Please enter the number between {MIN_RANGE} to {MAX_RANGE}")
         continue
 
-    # Display choices
+    # Record the valid attempt and display remaining tries
+    userAttempt += 1
+    print(f"Attempts left {MAX_ATTEMPTS - userAttempt}")
+
+    # Enforce attempt limit (game over condition)
+    if userAttempt == MAX_ATTEMPTS:
+        print("You have exceeded the attempts limit")
+        break
+
+    # Display the current round choices
     print(f"You choose {userInput}")
     print(f"Computer choose {computer}")
 
-    # Evaluate the guess against the secret number and provide feedback
+    # Compare user guess with target number and provide directional feedback
     if userInput > computer:
         print("Your number is greater than computer number")
     elif userInput == computer:
         print("You won!")
 
-        # Ask the player if they wish to start another round
+        # Handle replay option on victory
         playAgain = input("Wanna play again? (y/n)")
         if playAgain.lower() == "y":
             continue
@@ -39,5 +56,3 @@ while True:
             break
     else:
         print("your number is less than computer number")
-
-
